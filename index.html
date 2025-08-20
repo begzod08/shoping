@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>beka.cloune</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+    body{background-color:#f8f8f8}
+    header{background-color:#6A0EFF;padding:15px 30px;color:white;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+    .logo{font-size:24px;font-weight:bold}
+    nav a{margin:0 10px;color:white;text-decoration:none;font-weight:bold;cursor:pointer}
+    .cart{background:white;color:#6A0EFF;padding:5px 10px;border-radius:5px;font-weight:bold}
+    .search{margin:20px auto;max-width:600px;display:flex;padding:0 15px}
+    .search input{flex:1;padding:10px;border:2px solid #6A0EFF;border-radius:5px}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:30px 15px}
+    .product{background-color:white;padding:15px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);text-align:center;transition:transform 0.3s ease}
+    .product:hover{transform:scale(1.03)}
+    .product img{width:100%;max-height:150px;object-fit:contain}
+    .product h3{margin:10px 0;font-size:18px}
+    .product p{color:#6A0EFF;font-weight:bold}
+    .buy-btn{margin-top:10px;background-color:#6A0EFF;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer;font-size:14px}
+    footer{background-color:#222;color:white;text-align:center;padding:15px;margin-top:30px}
+    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center}
+    .modal-content{background:white;padding:20px;border-radius:10px;width:300px;text-align:center;position:relative}
+    .modal-content h2{margin-bottom:15px}
+    .modal-content input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:5px}
+    .modal-content button{background:#6A0EFF;color:white;border:none;padding:10px;width:100%;border-radius:5px;cursor:pointer}
+    .close-btn{color:red;font-weight:bold;cursor:pointer;position:absolute;top:10px;right:15px;font-size:18px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">beka.cloune</div>
+    <nav>
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Mahsulotlar</a>
+      <a href="#">Aksiya</a>
+      <a href="#">Yordam</a>
+      <a href="#">Kontakt</a>
+      <a href="#" id="loginLink">Kirish</a>
+      <a onclick="openModal()">Ro'yxatdan o'tish</a>
+      <span class="cart">🛒 <span id="cartCount">0</span></span>
+    </nav>
+  </header>
+
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Mahsulot yoki kategoriya qidiring...">
+  </div>
+
+  <section class="products" id="productList">
+    <div class="product" data-name="Telefon" data-category="Texnika">
+      <img src="https://avatars.mds.yandex.net/get-mpic/15415971/2a00000196eccf4e12f5c3a4e97168a7624b/optimize" alt="Telefon">
+      <h3>Telefon</h3>
+      <p>2 500 000 so'm</p>
+      <button class="buy-btn" onclick="buy('Telefon')">Sotib olish</button>
+    </div>
+    <div class="product" data-name="MACBOOK PRO" data-category="Texnika">
+      <img src="https://web.openshop.uz/storage/uploads/products/photos/202508/UvZxeyMoTixjUVKTE8yRLW0shGH2RnJ1.png" alt="MACBOOK PRO">
+      <h3>MACBOOK PRO</h3>
+      <p>30 000 000 so'm</p>
+      <button class="buy-btn" onclick="buy('MACBOOK PRO')">Sotib olish</button>
+    </div>
+    <div class="product" data-name="LORO PIANO" data-category="Kiyim">
+      <img src="https://www.mytheresa.com/media/1094/1238/100/10/P01061427.jpg" alt="LORO PIANO">
+      <h3>LORO PIANO</h3>
+      <p>800 000 so'm</p>
+      <button class="buy-btn" onclick="buy('LORO PIANO')">Sotib olish</button>
+    </div>
+    <div class="product" data-name="Smart Soat" data-category="Aksessuar">
+      <img src="https://web.openshop.uz/storage/uploads/products/photos/202312/hl9TWq0ybotZvNRndo07x2re5AdhA8xbczAvA9wL.jpg" alt="Smart Soat">
+      <h3>Smart Soat</h3>
+      <p>200 000 so'm</p>
+      <button class="buy-btn" onclick="buy('Smart Soat')">Sotib olish</button>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 beka.cloune. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>Ro'yxatdan o'tish</h2>
+      <input type="text" id="username" placeholder="Ismingiz">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Parol">
+      <button onclick="register()">Yuborish</button>
+    </div>
+  </div>
+
+  <script>
+    let cartCount = 0;
+
+    function buy(product) {
+      cartCount++;
+      document.getElementById("cartCount").textContent = cartCount;
+      alert(product + " savatga qo'shildi!");
+    }
+
+    // Live Search
+    document.getElementById("searchInput").addEventListener("input", function() {
+      let searchValue = this.value.toLowerCase();
+      let products = document.querySelectorAll(".product");
+
+      products.forEach(product => {
+        let name = product.getAttribute("data-name").toLowerCase();
+        let category = product.getAttribute("data-category").toLowerCase();
+        
+        product.style.display = (name.includes(searchValue) || category.includes(searchValue)) 
+          ? "block" 
+          : "none";
+      });
+    });
+
+    function openModal() {
+      document.getElementById("registerModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("registerModal").style.display = "none";
+    }
+
+    function register() {
+      let name = document.getElementById("username").value;
+      if (name) {
+        document.getElementById("loginLink").textContent = name;
+        closeModal();
+      } else {
+        alert("Iltimos, ismingizni kiriting");
+      }
+    }
+
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("registerModal")) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
